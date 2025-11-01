@@ -157,14 +157,14 @@ export class Git {
     ) => {
       await this.git("cherry-pick", ["--abort"], pwd);
       throw new Error(
-        `'git cherry-pick -x ${commitShas}' failed with exit code ${exitCode}`,
+        `'git cherry-pick -s -x ${commitShas}' failed with exit code ${exitCode}`,
       );
     };
 
     if (conflictResolution === `fail`) {
       const { exitCode } = await this.git(
         "cherry-pick",
-        ["-x", ...commitShas],
+        ["-s", "-x", ...commitShas],
         pwd,
       );
 
@@ -180,7 +180,7 @@ export class Git {
       while (uncommittedShas.length > 0) {
         const { exitCode } = await this.git(
           "cherry-pick",
-          ["-x", uncommittedShas[0]],
+          ["-s", "-x", uncommittedShas[0]],
           pwd,
         );
 
